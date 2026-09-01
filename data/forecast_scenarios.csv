@@ -1,0 +1,57 @@
+county,year,scenario,water_gal,water_gal_q05,water_gal_q95,cost_usd,pi_caveat
+Loudoun,2024,baseline,10584910000.0,10584910000.0,10584910000.0,40857753.0,"indicative, not 90%-coverage-validated (walk-forward coverage ≈30%; n too small to calibrate)"
+Loudoun,2024,efficiency,10584910000.0,,,40857753.0,
+Loudoun,2024,capacity,10584910000.0,,,40857753.0,
+Loudoun,2024,rate_shock,10584910000.0,,,40857753.0,
+Loudoun,2025,baseline,10447333745.0,9559856478.0,11596903440.0,43149578.0,"indicative, not 90%-coverage-validated (walk-forward coverage ≈30%; n too small to calibrate)"
+Loudoun,2025,efficiency,9402600370.0,,,38834620.0,
+Loudoun,2025,capacity,10525253745.0,,,43471403.0,
+Loudoun,2025,rate_shock,10447333745.0,,,51779493.0,
+Loudoun,2026,baseline,10447333745.0,9823410270.0,11973964801.0,46170048.0,"indicative, not 90%-coverage-validated (walk-forward coverage ≈30%; n too small to calibrate)"
+Loudoun,2026,efficiency,9402600370.0,,,41553043.0,
+Loudoun,2026,capacity,10603173745.0,,,46858754.0,
+Loudoun,2026,rate_shock,10447333745.0,,,55404058.0,
+Loudoun,2027,baseline,10447333745.0,9923213059.0,12590425293.0,49401952.0,"indicative, not 90%-coverage-validated (walk-forward coverage ≈30%; n too small to calibrate)"
+Loudoun,2027,efficiency,9402600370.0,,,44461756.0,
+Loudoun,2027,capacity,10681093745.0,,,50507325.0,
+Loudoun,2027,rate_shock,10447333745.0,,,59282342.0,
+Loudoun,2028,baseline,10447333745.0,10050132746.0,13082611001.0,50884010.0,"indicative, not 90%-coverage-validated (walk-forward coverage ≈30%; n too small to calibrate)"
+Loudoun,2028,efficiency,9402600370.0,,,45795609.0,
+Loudoun,2028,capacity,10759013745.0,,,52402056.0,
+Loudoun,2028,rate_shock,10447333745.0,,,61060812.0,
+Loudoun,2029,baseline,10447333745.0,10099731433.0,13550063288.0,52410531.0,"indicative, not 90%-coverage-validated (walk-forward coverage ≈30%; n too small to calibrate)"
+Loudoun,2029,efficiency,9402600370.0,,,47169477.0,
+Loudoun,2029,capacity,10836933745.0,,,54365014.0,
+Loudoun,2029,rate_shock,10447333745.0,,,62892637.0,
+Loudoun,2030,baseline,10447333745.0,10170476514.0,13921949226.0,53982846.0,"indicative, not 90%-coverage-validated (walk-forward coverage ≈30%; n too small to calibrate)"
+Loudoun,2030,efficiency,9402600370.0,,,48584562.0,
+Loudoun,2030,capacity,10914853745.0,,,56398588.0,
+Loudoun,2030,rate_shock,10447333745.0,,,64779416.0,
+Prince William,2024,baseline,11953000000.0,11953000000.0,11953000000.0,46138580.0,"indicative, not 90%-coverage-validated (walk-forward coverage ≈30%; n too small to calibrate)"
+Prince William,2024,efficiency,11953000000.0,,,46138580.0,
+Prince William,2024,capacity,11953000000.0,,,46138580.0,
+Prince William,2024,rate_shock,11953000000.0,,,46138580.0,
+Prince William,2025,baseline,11914678219.0,11477432531.0,12851091914.0,49210004.0,"indicative, not 90%-coverage-validated (walk-forward coverage ≈30%; n too small to calibrate)"
+Prince William,2025,efficiency,10723210398.0,,,44289004.0,
+Prince William,2025,capacity,11934158219.0,,,49290460.0,
+Prince William,2025,rate_shock,11914678219.0,,,59052005.0,
+Prince William,2026,baseline,11925188902.0,11276676013.0,13314670294.0,52701154.0,"indicative, not 90%-coverage-validated (walk-forward coverage ≈30%; n too small to calibrate)"
+Prince William,2026,efficiency,10732670012.0,,,47431039.0,
+Prince William,2026,capacity,11964148902.0,,,52873331.0,
+Prince William,2026,rate_shock,11925188902.0,,,63241385.0,
+Prince William,2027,baseline,11922306091.0,11294546168.0,13794847438.0,56376603.0,"indicative, not 90%-coverage-validated (walk-forward coverage ≈30%; n too small to calibrate)"
+Prince William,2027,efficiency,10730075482.0,,,50738943.0,
+Prince William,2027,capacity,11980746091.0,,,56652946.0,
+Prince William,2027,rate_shock,11922306091.0,,,67651924.0,
+Prince William,2028,baseline,11923096772.0,11376480202.0,13992565353.0,58071752.0,"indicative, not 90%-coverage-validated (walk-forward coverage ≈30%; n too small to calibrate)"
+Prince William,2028,efficiency,10730787095.0,,,52264577.0,
+Prince William,2028,capacity,12001016772.0,,,58451264.0,
+Prince William,2028,rate_shock,11923096772.0,,,69686103.0,
+Prince William,2029,baseline,11922879909.0,11278079403.0,14412686061.0,59812817.0,"indicative, not 90%-coverage-validated (walk-forward coverage ≈30%; n too small to calibrate)"
+Prince William,2029,efficiency,10730591918.0,,,53831535.0,
+Prince William,2029,capacity,12020279909.0,,,60301438.0,
+Prince William,2029,rate_shock,11922879909.0,,,71775380.0,
+Prince William,2030,baseline,11922939389.0,11413278805.0,14577901043.0,61607509.0,"indicative, not 90%-coverage-validated (walk-forward coverage ≈30%; n too small to calibrate)"
+Prince William,2030,efficiency,10730645450.0,,,55446758.0,
+Prince William,2030,capacity,12039819389.0,,,62211444.0,
+Prince William,2030,rate_shock,11922939389.0,,,73929011.0,
