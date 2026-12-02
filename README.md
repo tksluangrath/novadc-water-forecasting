@@ -7,7 +7,7 @@ It also tests three "what if" scenarios: better cooling efficiency, more data ce
 ## Key results
 
 - **The point forecast works.** All three models have about 5 to 6% error in walk-forward backtests. SARIMAX per county does best, at about 5.2%.
-- **The prediction intervals do not.** The goal was 90% coverage. Quantile regression reached about 41%, and the SARIMAX bootstrap reached about 30%. The main cause is too little data: only 14 to 20 real yearly points per county.
+- **The prediction intervals do not.** The goal was 90% coverage. Quantile regression reached about 41%, and the SARIMAX bootstrap reached about 30%. The main cause is too little data: only 14 to 20 measured yearly points per county.
 - **The baseline forecast is close to flat.** The model could not reliably link data center growth to water use, so the forecast does not follow the growth trend. Past growth was about 2 to 4% per year, so the baseline is probably low.
 - **Efficiency is the strongest lever.** A 10% efficiency gain roughly cancels the first few years of growth from new capacity. It is the only scenario that brings Prince William back under its historical high-use line.
 
@@ -26,7 +26,7 @@ The model input is `data/manifest_v0.csv`. It has 50 rows: one per county per ye
 
 Notes:
 
-- 34 of the 50 water values are real numbers from the utility reports. The other 16 (Loudoun before 2005, Prince William before 2011) are estimated by growing backward from the first real year. These rows are marked `utility_backcast`.
+- 34 of the 50 water values are measured values from the utility reports. The other 16 (Loudoun before 2005, Prince William before 2011) are estimated by growing backward from the first measured year. These rows are marked `utility_backcast`.
 - The utility reports have no API. The values were typed in by hand from the PDFs. `fetch_data.py --verify-acfr` downloads the PDFs (about 75 MB) and checks that the typed numbers appear in them.
 - USGS withdrawal data is downloaded only as a cross-check. It is not used in the model.
 - Prince William's fiscal year ends June 30. It is treated as the same calendar year.
@@ -91,7 +91,7 @@ jupyter nbconvert --to notebook --execute --inplace novdc_forecast.ipynb
 
 ## Limits
 
-- Too few real data points to get reliable 90% intervals.
+- Too few measured data points to get reliable 90% intervals.
 - The forecast does not grow with data center capacity.
 - Water figures cover the two county utilities only. Towns with their own water systems (like Leesburg and Manassas) are not included.
 
