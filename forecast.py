@@ -33,18 +33,14 @@ PI_CAVEAT = ("indicative, not 90%-coverage-validated "
              "(walk-forward coverage ≈30%; n too small to calibrate)")
 
 
-def _sarimax(y, order, exog=None):
-    return train.sarimax(y, order, exog=exog, maxiter=500)
-
-
 def identify_exog(panel: pd.DataFrame) -> pd.DataFrame:
     """Refit each county's locked order with and without exog on the full real sample;
     report AIC and whether the exog coefficients are identified."""
     rows = []
     for county, order in LOCKED_ORDERS.items():
         y, X, _ = train.county_series(panel, county)
-        wa = _sarimax(y, order, exog=X)
-        wo = _sarimax(y, order, exog=None)
+        wa = train.sarimax(y, order, exog=X, maxiter=500)
+        wo = train.sarimax(y, order, maxiter=500)
         se = wa.bse.reindex(train.SARIMAX_EXOG)
         coef = wa.params.reindex(train.SARIMAX_EXOG)
         identified = bool(np.isfinite(se).all() and (se.abs() > 1e-3).all()
@@ -81,7 +77,7 @@ def build_table(panel: pd.DataFrame) -> pd.DataFrame:
              .sort_values("year"))
         y = d["water_gal"].reset_index(drop=True)
         anchor = float(y.iloc[-1])                       # 2024 actual
-        res = _sarimax(y, order, exog=None)              # exog-free ARIMA (see module docstring)
+        res = train.sarimax(y, order, maxiter=500)              # exog-free ARIMA (see module docstring)
         fc = np.asarray(res.get_forecast(steps=6).predicted_mean).ravel()   # 2025-2030
         base = np.concatenate([[anchor], fc])           # 2024-2030
         q05, q50, q95 = bootstrap_band(res, fc)
