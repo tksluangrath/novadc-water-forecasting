@@ -1,36 +1,13 @@
-"""
-forecast.py: baseline 2024-2030 forecast plus three scenarios, per county.
+"""Baseline 2024-2030 forecast plus three scenarios per county. Writes data/forecast_scenarios.csv.
 
-Standalone and re-runnable. Writes data/forecast_scenarios.csv.
+The exogenous SARIMAX coefficients are not identified on the full sample, so the
+forecast uses an exog-free ARIMA with the same locked order. The baseline is near-flat.
 
-Model choice:
-  The locked SARIMAX orders are Loudoun (0,1,1) and Prince William (1,1,1). A
-  full-sample refit confirms the three exogenous coefficients (log_mw, temp_avg,
-  rate_per_1000gal) are still not identified (SE ~ 0 / nan; PW log_mw is
-  wrong-signed), so the forecast uses the exog-free ARIMA of the same order.
-  Consequences: there is no exogenous trajectory to build; scenarios are applied
-  as direct adjustments to the baseline point forecast rather than through a
-  fitted model sensitivity; and with no exogenous channel and no identifiable
-  drift, the ARIMA baseline is near-flat.
-
-Prediction intervals: residual-resampling bootstrap, 500 iterations, fixed seed,
-accumulated over the horizon. They stay
-  "indicative, not 90%-coverage-validated (walk-forward coverage ≈30%; n too small to calibrate)".
-Bands are produced for the baseline only.
-
-Scenario magnitudes (fixed inputs, not tuned):
-  efficiency  : 10% WUE improvement, applied as water x 0.90 for 2025-2030
-                (treats all delivered water as WUE-sensitive, which overstates
-                the effect, since data-centre cooling is only part of it).
-  capacity    : +50% vs. baseline MW additions, applied as an absolute add of
-                0.5 x (baseline MW additions 2024 to 2030) x 800 gal/day/MW,
-                ramped linearly. Baseline MW 4100 to 8100 corridor; 800
-                gal/day/MW regional intensity (ICPRB cross-check); Loudoun/PW
-                MW split 80/20.
-  rate shock  : +20% industrial rate, applied as cost x 1.20 (no water response,
-                no elasticity modelled).
-No phase-in year is specified, so all three apply to forecast years 2025-2030:
-efficiency and rate as level shifts, capacity ramped from 0 in 2024 to full by 2030.
+Scenarios are fixed adjustments to the baseline for 2025-2030:
+  efficiency: water x 0.90 (10% better WUE; overstates it, since cooling is only part of demand)
+  capacity:   +50% of baseline MW additions x 800 gal/day/MW, ramped linearly to 2030
+  rate_shock: cost x 1.20, water unchanged
+Bands (baseline only) are a residual bootstrap and are not coverage-validated.
 """
 from __future__ import annotations
 
@@ -56,21 +33,14 @@ PI_CAVEAT = ("indicative, not 90%-coverage-validated "
              "(walk-forward coverage ≈30%; n too small to calibrate)")
 
 
-def _sarimax(y, order, exog=None, trend="n"):
-    from statsmodels.tsa.statespace.sarimax import SARIMAX
-    return SARIMAX(y, exog=exog, order=order, trend=trend,
-                   enforce_stationarity=False, enforce_invertibility=False
-                   ).fit(disp=False, maxiter=500)
-
-
 def identify_exog(panel: pd.DataFrame) -> pd.DataFrame:
     """Refit each county's locked order with and without exog on the full real sample;
     report AIC and whether the exog coefficients are identified."""
     rows = []
     for county, order in LOCKED_ORDERS.items():
         y, X, _ = train.county_series(panel, county)
-        wa = _sarimax(y, order, exog=X)
-        wo = _sarimax(y, order, exog=None)
+        wa = train.sarimax(y, order, exog=X, maxiter=500)
+        wo = train.sarimax(y, order, maxiter=500)
         se = wa.bse.reindex(train.SARIMAX_EXOG)
         coef = wa.params.reindex(train.SARIMAX_EXOG)
         identified = bool(np.isfinite(se).all() and (se.abs() > 1e-3).all()
@@ -83,13 +53,9 @@ def identify_exog(panel: pd.DataFrame) -> pd.DataFrame:
 
 
 def bootstrap_band(res, fc_path, n_boot=train.N_BOOT, seed=0):
-    """h-step residual bootstrap: accumulate resampled 1-step residuals over the horizon.
-    Returns (q05, q50, q95) arrays aligned to fc_path. Bands are PI_CAVEAT-labelled."""
+    """h-step bootstrap: cumulative resampled residuals. Returns (q05, q50, q95) arrays."""
     rng = np.random.default_rng(seed)
-    resid = np.asarray(res.resid, float)
-    resid = resid[np.isfinite(resid)]
-    burn = res.model.k_diff + max(res.model.k_ar, res.model.k_ma, 1)
-    pool = resid[burn:] if len(resid) > burn + 3 else resid
+    pool = train.resid_pool(res)
     H = len(fc_path)
     draws = np.array([fc_path + np.cumsum(rng.choice(pool, size=H, replace=True))
                       for _ in range(n_boot)])
@@ -111,7 +77,7 @@ def build_table(panel: pd.DataFrame) -> pd.DataFrame:
              .sort_values("year"))
         y = d["water_gal"].reset_index(drop=True)
         anchor = float(y.iloc[-1])                       # 2024 actual
-        res = _sarimax(y, order, exog=None)              # exog-free ARIMA (see module docstring)
+        res = train.sarimax(y, order, maxiter=500)              # exog-free ARIMA (see module docstring)
         fc = np.asarray(res.get_forecast(steps=6).predicted_mean).ravel()   # 2025-2030
         base = np.concatenate([[anchor], fc])           # 2024-2030
         q05, q50, q95 = bootstrap_band(res, fc)

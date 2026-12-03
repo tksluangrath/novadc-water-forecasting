@@ -284,7 +284,7 @@ def estimated_mw() -> pd.DataFrame:
     corridor = np.exp(np.interp(YEARS, ax, ay))
     rows = []
     for i, y in enumerate(YEARS):
-        pw_share = 0.15 + 0.05 * max(0.0, (y - 2020) / 4.0) if y >= 2020 else 0.15
+        pw_share = 0.15 + 0.05 * max(0.0, (y - 2020) / 4.0)
         rows.append({"year": y, "Loudoun": corridor[i] * (1 - pw_share),
                      "Prince William": corridor[i] * pw_share})
     return pd.DataFrame(rows).set_index("year").round(1)
